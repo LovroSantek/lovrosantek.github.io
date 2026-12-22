@@ -1,368 +1,464 @@
 <!DOCTYPE html>
-<html lang="hr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lovro Šantek</title>
-<meta name="description" content="Lovro Šantek, student elektrotehnike na FER-u. Projekti iz ugradbenih sustava i dizajna tiskanih pločica.">
+<title>Lovro Šantek, embedded hardware and firmware engineer</title>
+<meta name="description" content="Interactive CV of Lovro Šantek: PCB design, embedded firmware and edge AI. MSc student at FER Zagreb, incoming Software Engineering Intern at Arm.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <style>
-  /* ---------- Tokeni ---------- */
   :root {
-    --paper: #f5f6f8;
-    --surface: #ffffff;
-    --ink: #17151c;
-    --muted: #5f5b69;
-    --rule: #dcdde3;
-    --mask: #3b2363;       /* lemna maska */
-    --mask-2: #52327f;
-    --gold: #c89b3c;       /* ENIG padovi */
-    --silk: #f4f1f8;
-
-    --sans: "Overpass", system-ui, sans-serif;
-    --serif: "Source Serif 4", Georgia, serif;
-    --wrap: 68rem;
-    --gutter: clamp(1.25rem, 5vw, 3rem);
+    --bg: #f3f4f6;
+    --paper: #ffffff;
+    --ink: #1a1d24;
+    --soft: #4a4f5c;
+    --muted: #737887;
+    --line: #e1e3e8;
+    --mask: #0f4c63;        /* plava lemna maska */
+    --mask-tint: #e3eef2;
+    --net: #f4c430;         /* boja istaknute mreže, kao u KiCadu */
+    --net-tint: #fdf3cf;
+    --font: "Hanken Grotesk", system-ui, sans-serif;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font: 400 1.0625rem/1.7 var(--serif);
-    -webkit-font-smoothing: antialiased;
-  }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.6 var(--font); -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
-  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
-  .skip { position: absolute; left: -999px; }
-  .skip:focus { left: 1rem; top: 1rem; background: var(--surface); padding: .5rem 1rem; z-index: 10; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--mask); outline-offset: 2px; border-radius: 4px; }
 
-  /* ---------- Zaglavlje ---------- */
-  .top {
-    display: flex; justify-content: space-between; align-items: center;
-    padding-top: 1.5rem; padding-bottom: 1.5rem;
-    font-family: var(--sans);
-  }
-  .mark { font-weight: 800; font-size: 1.125rem; text-decoration: none; letter-spacing: -.01em; }
-  .top nav { display: flex; gap: clamp(1rem, 3vw, 2rem); font-size: .9375rem; font-weight: 600; }
-  .top nav a { text-decoration: none; color: var(--muted); }
-  .top nav a:hover { color: var(--ink); }
-  @media (max-width: 40rem) { .top nav { display: none; } }
-
-  /* ---------- Uvod ---------- */
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    gap: clamp(2rem, 6vw, 5rem);
-    align-items: center;
-    padding-top: clamp(2.5rem, 7vw, 5.5rem);
-    padding-bottom: clamp(3.5rem, 8vw, 6.5rem);
-  }
-  h1 {
-    font: 800 clamp(2.75rem, 7.5vw, 5.5rem)/.95 var(--sans);
-    letter-spacing: -.04em;
-    margin: 0 0 1.75rem;
-  }
-  .intro { font-size: clamp(1.125rem, 1.8vw, 1.3125rem); line-height: 1.6; max-width: 32ch; margin: 0 0 2.25rem; color: #2b2833; }
-  .actions { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; font-family: var(--sans); font-weight: 700; }
-  .btn {
-    display: inline-block; text-decoration: none;
-    background: var(--mask); color: var(--silk);
-    padding: .85rem 1.4rem .7rem; border-radius: 6px;
-  }
-  .btn:hover { background: var(--mask-2); }
-  .link { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 5px; }
-  .status { margin: 1.75rem 0 0; font: 600 .9375rem/1.4 var(--sans); color: var(--muted); display: flex; align-items: center; gap: .6rem; }
-  .status::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: #3f9c62; box-shadow: 0 0 0 4px #3f9c6226; }
-
-  .board { width: 100%; height: auto; display: block; filter: drop-shadow(0 18px 30px #3b236333); }
-  @media (max-width: 52rem) {
-    .hero { grid-template-columns: 1fr; }
-    .board { max-width: 26rem; }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .board .tr { stroke-dasharray: 600; stroke-dashoffset: 600; animation: route 1.6s ease-out .3s forwards; }
-    .board .tr:nth-of-type(2n) { animation-delay: .5s; }
-    .board .tr:nth-of-type(3n) { animation-delay: .7s; }
-    @keyframes route { to { stroke-dashoffset: 0; } }
+  .page {
+    max-width: 76rem; margin: 0 auto;
+    display: grid; grid-template-columns: 20rem minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 4vw, 3rem) 4rem;
   }
 
-  /* ---------- Odjeljci ---------- */
-  section { padding: clamp(3.5rem, 7vw, 5.5rem) 0; border-top: 1px solid var(--rule); }
-  .sec-head { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 2rem; }
-  h2 { font: 800 1.75rem/1.15 var(--sans); letter-spacing: -.02em; margin: 0; }
-  .sec-note { color: var(--muted); margin: .5rem 0 0; font-size: 1rem; line-height: 1.5; }
-  @media (max-width: 52rem) { .sec-head { grid-template-columns: 1fr; gap: 1.5rem; } }
-
-  /* Projekti */
-  .projects { display: grid; gap: 1.25rem; }
-  .project {
-    display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.5rem;
-    background: var(--surface); border: 1px solid var(--rule); border-radius: 10px;
-    padding: 1.25rem;
+  /* ---------- Bočna traka ---------- */
+  .side { position: sticky; top: 2rem; align-self: start; }
+  h1 { font-size: clamp(2.25rem, 4vw, 2.75rem); line-height: 1; font-weight: 800; letter-spacing: -.035em; margin: 0 0 .75rem; }
+  .role { font-size: 1.0625rem; line-height: 1.45; color: var(--soft); margin: 0 0 1.25rem; }
+  .next {
+    background: var(--mask); color: #fff; border-radius: 10px;
+    padding: .9rem 1rem; margin: 0 0 1.5rem; font-size: .9375rem; line-height: 1.45;
   }
-  .project.featured { grid-template-columns: 15rem minmax(0, 1fr); padding: 1.5rem; }
-  .thumb { width: 100%; height: auto; border-radius: 6px; display: block; }
-  .project h3 { font: 700 1.25rem/1.25 var(--sans); margin: .15rem 0 .5rem; letter-spacing: -.01em; }
-  .project.featured h3 { font-size: 1.5rem; }
-  .project p { margin: 0 0 .75rem; }
-  .meta { font: 400 .9375rem/1.5 var(--sans); color: var(--muted); margin: 0; }
-  .meta b { color: var(--ink); font-weight: 600; }
-  .project a { font-family: var(--sans); font-weight: 700; font-size: .9375rem; }
-  @media (max-width: 40rem) {
-    .project, .project.featured { grid-template-columns: 1fr; }
-    .thumb { max-width: 14rem; }
-  }
-
-  /* Iskustvo */
-  .timeline { list-style: none; margin: 0; padding: 0; }
-  .timeline li { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1.5rem; padding: 0 0 2rem; }
-  .timeline li:last-child { padding-bottom: 0; }
-  .when { font: 600 .9375rem/1.9 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }
-  .timeline h3 { font: 700 1.125rem/1.35 var(--sans); margin: 0; }
-  .where { font: 400 1rem/1.5 var(--sans); color: var(--muted); margin: .1rem 0 .4rem; }
-  .timeline p { margin: 0; max-width: 60ch; }
-  @media (max-width: 30rem) { .timeline li { grid-template-columns: 1fr; gap: .25rem; } }
-
-  /* Vještine */
-  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 2rem; margin: 0; }
-  .skills dt { font: 700 1rem/1.4 var(--sans); margin: 0 0 .5rem; padding-bottom: .5rem; border-bottom: 2px solid var(--gold); }
-  .skills dd { margin: 0; color: #2b2833; line-height: 1.75; }
-
-  /* Kontakt */
-  .contact-lede { font-size: 1.25rem; max-width: 36ch; margin: 0 0 1.5rem; }
-  .contact { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; font-family: var(--sans); }
-  .contact li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); }
+  .next strong { display: block; font-size: 1rem; }
+  .contact { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: .35rem; font-size: .9375rem; }
+  .contact a { text-decoration: underline; text-decoration-color: #b9c3cc; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .contact a:hover { text-decoration-color: var(--mask); }
   .contact span { color: var(--muted); }
-  .contact a { font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px; overflow-wrap: anywhere; }
 
-  /* ---------- Podnožje: sastavnica ---------- */
-  footer { border-top: 1px solid var(--rule); padding: 2.5rem 0 3rem; }
-  .foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; }
-  .foot p { margin: 0; font: 400 .875rem/1.5 var(--sans); color: var(--muted); }
-  .titleblock { border-collapse: collapse; font: 400 .8125rem/1.3 var(--sans); color: var(--muted); }
-  .titleblock th, .titleblock td { border: 1px solid #b9b7c2; padding: .4rem .7rem; text-align: left; }
-  .titleblock th { font-weight: 600; color: var(--ink); }
+  .nets h2 { font-size: 1rem; font-weight: 700; margin: 0 0 .25rem; letter-spacing: 0; }
+  .nets p { font-size: .875rem; color: var(--muted); margin: 0 0 .75rem; line-height: 1.45; }
+  .net-list { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .net {
+    border: 1px solid var(--line); background: var(--paper);
+    border-radius: 999px; padding: .3rem .75rem; font-size: .875rem; font-weight: 600; cursor: pointer;
+    display: inline-flex; gap: .4rem; align-items: baseline;
+  }
+  .net small { font-weight: 500; color: var(--muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
+  .net:hover { border-color: var(--mask); }
+  .net[aria-pressed="true"] { background: var(--net); border-color: #d9a90f; }
+  .net[aria-pressed="true"] small { color: var(--ink); }
+  .clear { margin-top: .75rem; background: none; border: 0; padding: 0; font-size: .875rem; color: var(--mask); text-decoration: underline; cursor: pointer; visibility: hidden; }
+  body.netting .clear { visibility: visible; }
+  .print { margin-top: 1.75rem; background: none; border: 1px solid var(--ink); border-radius: 8px; padding: .55rem 1rem; font-weight: 600; font-size: .9375rem; cursor: pointer; }
+  .print:hover { background: var(--ink); color: #fff; }
+
+  /* ---------- Glavni dio ---------- */
+  main section { margin: 0 0 3rem; }
+  main h2 { font-size: 1.375rem; font-weight: 800; letter-spacing: -.015em; margin: 0 0 1rem; }
+  .summary { font-size: 1.1875rem; line-height: 1.6; color: var(--soft); max-width: 46rem; margin: .25rem 0 3rem; }
+  .summary b { color: var(--ink); font-weight: 600; }
+
+  .entry {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+    padding: 1.25rem 1.4rem; margin: 0 0 .75rem;
+    display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.25rem;
+    transition: opacity .2s ease, box-shadow .2s ease;
+  }
+  .when { font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1.5; padding-top: .15rem; }
+  .entry h3 { font-size: 1.0625rem; font-weight: 700; line-height: 1.35; margin: 0; }
+  .org { color: var(--soft); margin: .1rem 0 .6rem; font-size: .9375rem; }
+  .entry ul { margin: 0; padding-left: 1.1rem; color: #2c303a; }
+  .entry li { margin: 0 0 .3rem; }
+  .entry li::marker { color: var(--mask); }
+  .entry p { margin: 0 0 .4rem; color: #2c303a; }
+  .more { display: none; }
+  .entry.open .more { display: block; }
+  .toggle { margin-top: .5rem; background: none; border: 0; padding: 0; font-size: .875rem; font-weight: 600; color: var(--mask); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .75rem; }
+  .tag { font-size: .75rem; font-weight: 600; background: var(--mask-tint); color: var(--mask); border: 0; border-radius: 4px; padding: .15rem .45rem; cursor: pointer; }
+  .tag:hover { background: #cfe2e9; }
+  .badge { display: inline-block; font-size: .75rem; font-weight: 700; background: var(--net); color: var(--ink); border-radius: 4px; padding: .05rem .4rem; margin-left: .4rem; vertical-align: .15em; }
+  .entry a { text-decoration-color: #b9c3cc; text-underline-offset: 3px; }
+
+  /* Istaknuta mreža */
+  body.netting .entry { opacity: .32; }
+  body.netting .entry.hit { opacity: 1; box-shadow: inset 4px 0 0 var(--net); border-color: #ecd27a; }
+  body.netting .tag.hit { background: var(--net); color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) { .entry { transition: none; } }
+
+  .compact { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .75rem; }
+  .compact .entry { grid-template-columns: 1fr; gap: .25rem; margin: 0; }
+  .compact .when { padding: 0; }
+
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .75rem; }
+  .fact { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.25rem; }
+  .fact h3 { font-size: 1rem; margin: 0 0 .35rem; }
+  .fact p { margin: 0; color: var(--soft); font-size: .9375rem; }
+
+  footer { grid-column: 1 / -1; color: var(--muted); font-size: .875rem; border-top: 1px solid var(--line); padding-top: 1.25rem; }
+
+  @media (max-width: 56rem) {
+    .page { grid-template-columns: 1fr; }
+    .side { position: static; }
+    .entry { grid-template-columns: 1fr; gap: .25rem; }
+    .when { padding: 0; }
+  }
+
+  /* ---------- Ispis ---------- */
+  @media print {
+    @page { margin: 14mm; }
+    body { background: #fff; font-size: 10pt; }
+    .page { display: block; padding: 0; max-width: none; }
+    .side { position: static; }
+    .nets, .print, .toggle, .clear { display: none !important; }
+    .next { background: none; color: var(--ink); border: 1px solid var(--ink); }
+    .entry { break-inside: avoid; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: .6rem 0; opacity: 1 !important; box-shadow: none !important; }
+    .more { display: block !important; }
+    .tags { display: none; }
+    .fact { border: 0; padding: 0; }
+    main section { margin-bottom: 1.25rem; }
+    a { text-decoration: none; }
+  }
 </style>
 </head>
 <body>
-<a class="skip" href="#projekti">Preskoči na projekte</a>
+<div class="page">
 
-<header class="wrap top">
-  <a class="mark" href="#">Lovro Šantek</a>
-  <nav aria-label="Glavna navigacija">
-    <a href="#projekti">Projekti</a>
-    <a href="#iskustvo">Iskustvo</a>
-    <a href="#vjestine">Vještine</a>
-    <a href="#kontakt">Kontakt</a>
-  </nav>
-</header>
+  <aside class="side">
+    <h1>Lovro Šantek</h1>
+    <p class="role">Embedded hardware and firmware engineer. MSc student in Electronic and Computer Engineering at FER Zagreb.</p>
+    <p class="next"><strong>Next: Arm, Munich</strong>Software Engineering Intern, Physical AI Solutions, from February 2027.</p>
+    <ul class="contact">
+      <li><a href="mailto:lovro.santek29@gmail.com">lovro.santek29@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/lovro-santek">linkedin.com/in/lovro-santek</a></li>
+      <li><a href="https://github.com/LovroSantek">github.com/LovroSantek</a></li>
+      <li><span>Zagreb, Croatia</span></li>
+    </ul>
 
-<main id="sadrzaj">
-  <div class="wrap hero">
-    <div>
-      <h1>Lovro<br>Šantek</h1>
-      <p class="intro">Student elektrotehnike na FER-u. Projektiram tiskane pločice i pišem firmware za mikrokontrolere, od sheme do sastavljenog uređaja.</p>
-      <div class="actions">
-        <a class="btn" href="#projekti">Pogledaj projekte</a>
-        <a class="link" href="#kontakt">Javi mi se</a>
-      </div>
-      <p class="status">Tražim stručnu praksu za ljeto 2027.</p>
+    <div class="nets">
+      <h2>Highlight a skill</h2>
+      <p>Pick a skill to see where I have used it, the way KiCad highlights a net across the whole board.</p>
+      <div class="net-list" id="nets"></div>
+      <button class="clear" id="clear" type="button">Clear highlight</button>
     </div>
+    <button class="print" type="button" onclick="window.print()">Print or save as PDF</button>
+  </aside>
 
-    <!-- Ilustracija pločice: dekorativna -->
-    <svg class="board" viewBox="0 0 480 340" aria-hidden="true">
-      <rect x="6" y="6" width="468" height="328" rx="18" fill="#3b2363"/>
-      <rect x="6" y="6" width="468" height="328" rx="18" fill="none" stroke="#2a1848" stroke-width="4"/>
-      <!-- rupe za montažu -->
-      <g fill="#f5f6f8" stroke="#c89b3c" stroke-width="5">
-        <circle cx="34" cy="34" r="9"/><circle cx="446" cy="34" r="9"/>
-        <circle cx="34" cy="306" r="9"/><circle cx="446" cy="306" r="9"/>
-      </g>
-      <!-- vodovi -->
-      <g fill="none" stroke="#5b3c8c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-        <path class="tr" d="M246 130 V96 L270 72 H392"/>
-        <path class="tr" d="M266 130 V108 L282 92 H392"/>
-        <path class="tr" d="M286 130 V120 L294 112 H392"/>
-        <path class="tr" d="M226 210 V246 L196 276 H96"/>
-        <path class="tr" d="M246 210 V254 L214 286 H130"/>
-        <path class="tr" d="M206 150 H150 L120 120 V80"/>
-        <path class="tr" d="M206 170 H140 L104 206 V240"/>
-        <path class="tr" d="M326 170 H360 L384 194 V250"/>
-      </g>
-      <!-- čip -->
-      <rect x="206" y="130" width="120" height="80" rx="4" fill="#1d1626"/>
-      <g fill="#c89b3c">
-        <rect x="216" y="122" width="8" height="10" rx="1"/><rect x="236" y="122" width="8" height="10" rx="1"/>
-        <rect x="256" y="122" width="8" height="10" rx="1"/><rect x="276" y="122" width="8" height="10" rx="1"/>
-        <rect x="296" y="122" width="8" height="10" rx="1"/>
-        <rect x="216" y="208" width="8" height="10" rx="1"/><rect x="236" y="208" width="8" height="10" rx="1"/>
-        <rect x="256" y="208" width="8" height="10" rx="1"/><rect x="276" y="208" width="8" height="10" rx="1"/>
-        <rect x="296" y="208" width="8" height="10" rx="1"/>
-        <!-- konektor -->
-        <rect x="392" y="62" width="20" height="16" rx="3"/><rect x="392" y="84" width="20" height="16" rx="3"/>
-        <rect x="392" y="104" width="20" height="16" rx="3"/>
-        <!-- pasivne komponente -->
-        <rect x="108" y="64" width="12" height="18" rx="2"/><rect x="108" y="88" width="12" height="18" rx="2"/>
-        <rect x="96" y="240" width="18" height="12" rx="2"/><rect x="122" y="240" width="18" height="12" rx="2"/>
-        <rect x="376" y="250" width="16" height="12" rx="2"/><rect x="376" y="268" width="16" height="12" rx="2"/>
-      </g>
-      <g fill="#c89b3c"><circle cx="96" cy="276" r="7"/><circle cx="130" cy="286" r="7"/></g>
-      <!-- sitotisak -->
-      <g fill="#f4f1f8" font-family="Overpass, sans-serif" font-weight="700">
-        <text x="216" y="176" font-size="15" fill="#8e86a0">U1</text>
-        <text x="420" y="94" font-size="12">J1</text>
-        <text x="40" y="186" font-size="20" letter-spacing="1">LS-01</text>
-        <text x="40" y="206" font-size="12" fill="#cfc6dd">rev A, 2026.</text>
-      </g>
-    </svg>
-  </div>
+  <main>
+    <p class="summary">I design <b>PCBs and the firmware that runs on them</b>, from component selection to a board that works on the first spin. I also like the parts around the engineering: talking to clients, organizing people and teaching. My MSc thesis is about <b>AI on sensor data on low-power Arm devices</b>.</p>
 
-  <section id="projekti">
-    <div class="wrap sec-head">
-      <div>
-        <h2>Projekti</h2>
-        <p class="sec-note">Odabrani radovi s faksa i iz slobodnog vremena.</p>
-      </div>
-      <div class="projects">
-        <!-- PROBNI PODACI: zamijeni svojim projektima -->
-        <article class="project featured">
-          <svg class="thumb" viewBox="0 0 240 160" aria-hidden="true">
-            <rect width="240" height="160" rx="8" fill="#3b2363"/>
-            <g fill="none" stroke="#5b3c8c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M70 80 H40 V40"/><path d="M150 70 H190 L204 56 V30"/><path d="M150 90 H186 L204 108 V130"/><path d="M110 105 V136 H60"/>
-            </g>
-            <rect x="70" y="50" width="80" height="55" rx="3" fill="#1d1626"/>
-            <g fill="#c89b3c"><circle cx="40" cy="36" r="7"/><circle cx="204" cy="26" r="7"/><circle cx="204" cy="134" r="7"/><rect x="40" y="128" width="20" height="16" rx="2"/></g>
-            <circle cx="186" cy="80" r="14" fill="none" stroke="#f4f1f8" stroke-width="3"/>
-          </svg>
-          <div>
-            <h3>Mjerna stanica za kvalitetu zraka</h3>
-            <p>Četveroslojna pločica sa STM32 mikrokontrolerom koja mjeri PM2.5, CO₂ i vlagu te podatke šalje preko LoRaWAN-a. Na jednom punjenju baterije radi oko šest mjeseci.</p>
-            <p class="meta"><b>Alati:</b> KiCad, STM32CubeIDE, C, LoRaWAN</p>
-            <p><a class="link" href="https://github.com/LovroSantek">Kod i sheme na GitHubu</a></p>
-          </div>
-        </article>
+    <section aria-labelledby="h-exp">
+      <h2 id="h-exp">Experience</h2>
 
-        <article class="project">
-          <svg class="thumb" viewBox="0 0 240 160" aria-hidden="true">
-            <rect width="240" height="160" rx="8" fill="#3b2363"/>
-            <g fill="none" stroke="#5b3c8c" stroke-width="6" stroke-linecap="round"><path d="M30 50 H110"/><path d="M30 110 H110"/><path d="M150 50 H210"/><path d="M150 110 H210"/></g>
-            <rect x="110" y="34" width="40" height="92" rx="3" fill="#1d1626"/>
-            <g fill="#c89b3c"><rect x="20" y="40" width="20" height="20" rx="3"/><rect x="20" y="100" width="20" height="20" rx="3"/><circle cx="210" cy="50" r="9"/><circle cx="210" cy="110" r="9"/></g>
-          </svg>
-          <div>
-            <h3>Laboratorijski izvor napajanja 0–30 V</h3>
-            <p>Linearni izvor s digitalnim podešavanjem napona i strujnim ograničenjem do 3 A.</p>
-            <p class="meta"><b>Alati:</b> KiCad, LTspice, ATmega328</p>
-          </div>
-        </article>
-
-        <article class="project">
-          <svg class="thumb" viewBox="0 0 240 160" aria-hidden="true">
-            <rect width="240" height="160" rx="8" fill="#3b2363"/>
-            <path d="M20 90 L50 90 L62 50 L80 130 L98 70 L112 100 L130 90 L220 90" fill="none" stroke="#c89b3c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-            <g fill="#5b3c8c"><rect x="160" y="30" width="54" height="34" rx="3"/></g>
-            <g fill="#c89b3c"><circle cx="30" cy="30" r="6"/><circle cx="210" cy="130" r="6"/></g>
-          </svg>
-          <div>
-            <h3>Bežični senzor vibracija</h3>
-            <p>Mali BLE čvor za praćenje vibracija motora. FFT se računa na samom uređaju, a na mobitel se šalje samo sažetak.</p>
-            <p class="meta"><b>Alati:</b> nRF52, Zephyr, Python</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="iskustvo">
-    <div class="wrap sec-head">
-      <div>
-        <h2>Iskustvo i obrazovanje</h2>
-      </div>
-      <!-- PROBNI PODACI -->
-      <ol class="timeline" reversed>
-        <li>
-          <span class="when">2025. – danas</span>
-          <div>
-            <h3>Demonstrator na kolegiju Elektronika 1</h3>
-            <p class="where">FER, Zavod za elektroniku</p>
-            <p>Vodim laboratorijske vježbe za studente druge godine i pomažem pri pripremi zadataka.</p>
-          </div>
-        </li>
-        <li>
-          <span class="when">ljeto 2025.</span>
-          <div>
-            <h3>Stručna praksa, razvoj hardvera</h3>
-            <p class="where">Naziv tvrtke d.o.o., Zagreb</p>
-            <p>Radio sam na testiranju i ispravcima pločica za industrijski upravljač.</p>
-          </div>
-        </li>
-        <li>
-          <span class="when">2023. – danas</span>
-          <div>
-            <h3>Sveučilišni prijediplomski studij Elektrotehnika i informacijska tehnologija</h3>
-            <p class="where">Fakultet elektrotehnike i računarstva, Sveučilište u Zagrebu</p>
-          </div>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="vjestine">
-    <div class="wrap sec-head">
-      <div>
-        <h2>Vještine</h2>
-      </div>
-      <!-- PROBNI PODACI -->
-      <dl class="skills">
+      <article class="entry" data-skills="edge-ai cortex-m firmware">
+        <div class="when">Feb 2027 – Jul 2027</div>
         <div>
-          <dt>Hardver</dt>
-          <dd>Projektiranje pločica u KiCadu, analogni sklopovi, izvori napajanja, lemljenje SMD komponenti</dd>
+          <h3>Software Engineering Intern, Physical AI Solutions <span class="badge">Upcoming</span></h3>
+          <p class="org">Arm, Munich, Germany</p>
+          <ul>
+            <li>Six-month internship in the Physical AI Solutions team, as an Erasmus+ traineeship.</li>
+            <li>Directly connected to my MSc thesis on running AI on sensor data on low-power Arm devices.</li>
+          </ul>
+          <div class="tags"></div>
         </div>
-        <div>
-          <dt>Firmware</dt>
-          <dd>C i C++ za STM32 i nRF52, FreeRTOS, Zephyr, I²C, SPI, UART</dd>
-        </div>
-        <div>
-          <dt>Alati</dt>
-          <dd>Python, MATLAB, LTspice, Git, osciloskop i logički analizator</dd>
-        </div>
-      </dl>
-    </div>
-  </section>
+      </article>
 
-  <section id="kontakt">
-    <div class="wrap sec-head">
-      <div>
-        <h2>Kontakt</h2>
-      </div>
-      <div>
-        <p class="contact-lede">Za praksu, suradnju na projektu ili pitanje o nečemu od gore, najbrže me dobiješ e-mailom.</p>
-        <ul class="contact">
-          <li><span>E-mail</span><a href="mailto:lovro@lovrosantek.from.hr">lovro@lovrosantek.from.hr</a></li>
-          <li><span>GitHub</span><a href="https://github.com/LovroSantek">github.com/LovroSantek</a></li>
-          <li><span>LinkedIn</span><a href="https://www.linkedin.com/">linkedin.com/in/…</a></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</main>
+      <article class="entry" data-skills="pcb firmware cortex-m c">
+        <div class="when">Sep 2025 – present</div>
+        <div>
+          <h3>Embedded Software and Hardware Engineer (intern)</h3>
+          <p class="org">StypeCS, R&amp;D, Zagreb</p>
+          <ul>
+            <li>Designing PCBs in KiCad and writing bare-metal C firmware for custom real-time devices on STM32 and NXP LPC.</li>
+            <li>Designed a 24 W, 4-layer 1 Gbps PoE board with an FPGA and an NXP microcontroller on my own, from component selection to ordering. It worked on the first spin.</li>
+          </ul>
+          <div class="more">
+            <ul>
+              <li>Designed that board around existing firmware so more than 90% of the code could be reused, then adapted the firmware to the new I/O.</li>
+              <li>Designing a 6-layer high-speed board with USB 3.0, PCIe and Gigabit Ethernet.</li>
+              <li>Built a two-input timing-validation device: PCB, firmware on an NXP Cortex-M and debugging in Keil. The second revision is production-ready and in daily use.</li>
+              <li>Implementing hardware timer interrupts for event detection with sub-10 µs precision.</li>
+            </ul>
+          </div>
+          <button class="toggle" type="button" aria-expanded="false">Show more</button>
+          <div class="tags"></div>
+        </div>
+      </article>
 
-<footer>
-  <div class="wrap foot">
-    <p>Zagreb, Hrvatska</p>
-    <table class="titleblock">
-      <tr><th>Autor</th><td>Lovro Šantek</td></tr>
-      <tr><th>Dokument</th><td>lovrosantek.from.hr</td></tr>
-      <tr><th>Revizija</th><td>B, prosinac 2026.</td></tr>
-    </table>
-  </div>
-</footer>
+      <article class="entry" data-skills="esp32 rtos firmware c">
+        <div class="when">Sep 2024 – Oct 2024</div>
+        <div>
+          <h3>Embedded Software Academy</h3>
+          <p class="org">Byte Lab, Zagreb</p>
+          <ul>
+            <li>Built an <a href="https://github.com/LovroSantek/Oscilloscope-and-function-generator">oscilloscope and function generator</a> on ESP32: signal acquisition, waveform generation up to 20 kHz, SPI, I²C and UART peripherals.</li>
+            <li>Wrote peripheral drivers and real-time components in C on FreeRTOS, then did bring-up, testing and validation.</li>
+          </ul>
+          <div class="tags"></div>
+        </div>
+      </article>
+
+      <article class="entry" data-skills="linux c">
+        <div class="when">Feb 2023 – Aug 2024</div>
+        <div>
+          <h3>5G Embedded Linux Developer</h3>
+          <p class="org">Ericsson Nikola Tesla, Radio Software R&amp;D, Zagreb</p>
+          <ul>
+            <li>Developed production C/C++ software for 5G radio units on embedded Linux.</li>
+            <li>Every component needed at least 90% unit-test coverage, a clean Valgrind run and a pass through the CI/CD pipeline.</li>
+          </ul>
+          <div class="more">
+            <ul>
+              <li>Example feature: read the raw detector voltage from a radio register, convert it to TX/RX power in dBm and expose it through a CLI command on the radio.</li>
+              <li>Worked with senior engineers through code review, version control and structured testing.</li>
+            </ul>
+          </div>
+          <button class="toggle" type="button" aria-expanded="false">Show more</button>
+          <div class="tags"></div>
+        </div>
+      </article>
+
+      <article class="entry" data-skills="leadership">
+        <div class="when">Oct 2024 – present</div>
+        <div>
+          <h3>Accreditation Council Member and expert panel member</h3>
+          <p class="org">Agency for Science and Higher Education, Croatia</p>
+          <ul>
+            <li>Council member since March 2026, representing the student perspective at national level.</li>
+            <li>Panel member for accreditation of a faculty and of three new study programmes.</li>
+          </ul>
+          <div class="tags"></div>
+        </div>
+      </article>
+    </section>
+
+    <section aria-labelledby="h-proj">
+      <h2 id="h-proj">Projects</h2>
+
+      <article class="entry" data-skills="pcb nrf client">
+        <div class="when">2026</div>
+        <div>
+          <h3>UWB localization system for Zagreb Zoo</h3>
+          <p class="org">Paid contract with the City of Zagreb, team of three</p>
+          <p>A system that tracks sloths with UWB trilateration. It started as our first-place StarkHacks project. I own the whole hardware side and lead requirements talks with the zoo.</p>
+          <div class="more">
+            <ul>
+              <li>Designed a low-power wearable collar board and a PoE Ethernet anchor board with a Nordic module and I²C sensors.</li>
+              <li>ESD and reverse-polarity protection, antenna keep-out and design for test. Second revisions are built and working.</li>
+              <li>Currently being tested before deployment.</li>
+            </ul>
+          </div>
+          <button class="toggle" type="button" aria-expanded="false">Show more</button>
+          <div class="tags"></div>
+        </div>
+      </article>
+
+      <article class="entry" data-skills="pcb nrf">
+        <div class="when">Startup project</div>
+        <div>
+          <h3>Unlokie, custom 4-layer nRF board</h3>
+          <p>Schematic and layout of a 4-layer board around an nRF microcontroller, with the power supply and an output stage for driving external devices. The board is in use in a commercial product.</p>
+          <div class="tags"></div>
+        </div>
+      </article>
+
+      <article class="entry" data-skills="edge-ai esp32 python">
+        <div class="when">2025</div>
+        <div>
+          <h3><a href="https://github.com/LovroSantek/Motion-Quality-Tracker">Motion Quality Tracker</a></h3>
+          <p>A wearable ESP32 device that judges in real time whether squats, lunges and push-ups are done correctly. The quantized TensorFlow Lite model is under 40 kB and over 90% accurate, with about 20 ms for preprocessing and inference. The work won a Rector's Award.</p>
+          <div class="tags"></div>
+        </div>
+      </article>
+    </section>
+
+    <section aria-labelledby="h-edu">
+      <h2 id="h-edu">Education</h2>
+
+      <article class="entry" data-skills="edge-ai cortex-m">
+        <div class="when">2024 – 2027</div>
+        <div>
+          <h3>MSc, Electronic and Computer Engineering</h3>
+          <p class="org">Faculty of Electrical Engineering and Computing (FER), University of Zagreb</p>
+          <p>Thesis: AI on sensor data on low-power Arm devices. Excellence Scholarship four times.</p>
+          <div class="tags"></div>
+        </div>
+      </article>
+
+      <article class="entry" data-skills="edge-ai">
+        <div class="when">Apr 2025 – Sep 2025</div>
+        <div>
+          <h3>Erasmus+ semester, Electronic and Computer Engineering</h3>
+          <p class="org">Technical University of Munich (TUM)</p>
+          <p>Processor architecture, HW/SW codesign, TinyML and IoT systems. Seminar paper on SRAM-based in-memory acceleration for TinyML.</p>
+          <div class="tags"></div>
+        </div>
+      </article>
+
+      <article class="entry" data-skills="leadership">
+        <div class="when">2021 – 2024</div>
+        <div>
+          <h3>BSc, Electrical and Electronics Engineering, cum laude</h3>
+          <p class="org">FER, University of Zagreb</p>
+          <p>Top 1% at enrollment. Teaching assistant in Mathematical Analysis, Electric Circuits and Fundamentals of Electrical Engineering.</p>
+          <div class="tags"></div>
+        </div>
+      </article>
+    </section>
+
+    <section aria-labelledby="h-lead">
+      <h2 id="h-lead">Leadership</h2>
+
+      <article class="entry" data-skills="leadership">
+        <div class="when">Aug 2023 – Jan 2026</div>
+        <div>
+          <h3>Chairperson, then Supervisory Board</h3>
+          <p class="org">EESTEC LC Zagreb, student engineering association</p>
+          <ul>
+            <li>Led a 150-member association and a six-person board for a year. Active membership grew about five times.</li>
+            <li>Worked with about 20 sponsor companies a year and represented the branch at two international congresses.</li>
+          </ul>
+          <div class="tags"></div>
+        </div>
+      </article>
+
+      <article class="entry" data-skills="leadership esp32">
+        <div class="when">Feb 2026 – Jun 2026</div>
+        <div>
+          <h3>Founder, Codeplay hackathon</h3>
+          <p class="org">The largest high-school embedded hackathon in Croatia</p>
+          <p>100 participants and 20 student mentors. I secured 10 sponsors, raised about €15k, designed the ESP32 challenge and the judging. The event runs again this year without me.</p>
+          <div class="tags"></div>
+        </div>
+      </article>
+
+      <article class="entry" data-skills="leadership">
+        <div class="when">FER</div>
+        <div>
+          <h3>Organizer, Workshop on Embedded Systems (WES)</h3>
+          <p>Croatia's largest student competition in embedded systems.</p>
+          <div class="tags"></div>
+        </div>
+      </article>
+    </section>
+
+    <section aria-labelledby="h-awards">
+      <h2 id="h-awards">Awards and publications</h2>
+      <div class="compact">
+        <article class="entry" data-skills="esp32 pcb">
+          <div class="when">Purdue University, 2026</div>
+          <div><h3>1st place, StarkHacks</h3><p>Smart Home track, awarded by Espressif.</p><div class="tags"></div></div>
+        </article>
+        <article class="entry" data-skills="edge-ai python">
+          <div class="when">Siemens, Munich, 2025 and 2026</div>
+          <div><h3>1st place, Kicks for Edge, twice</h3><p>Won two years in a row.</p><div class="tags"></div></div>
+        </article>
+        <article class="entry" data-skills="leadership edge-ai">
+          <div class="when">University of Zagreb, 2024 – 2026</div>
+          <div><h3>Four Rector's Awards</h3><p>For a scientific paper, competition results and socially beneficial work.</p><div class="tags"></div></div>
+        </article>
+        <article class="entry" data-skills="python">
+          <div class="when">Hackl Hackathon</div>
+          <div><h3>2nd place and €2,000 prize</h3><div class="tags"></div></div>
+        </article>
+        <article class="entry" data-skills="leadership">
+          <div class="when">ELMAR 2026, IEEE</div>
+          <div><h3><a href="https://ieeexplore.ieee.org/document/11712230">Student use of generative AI for programming</a></h3><p>First author. A study based on a vibe coding workshop.</p><div class="tags"></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-more">
+      <h2 id="h-more">Tools and languages</h2>
+      <div class="facts">
+        <div class="fact"><h3>Hardware</h3><p>KiCad, 4- and 6-layer boards, mixed-signal and power design, soldering and assembly, oscilloscope.</p></div>
+        <div class="fact"><h3>Firmware and software</h3><p>C, C++, Python, MATLAB. FreeRTOS, embedded Linux, Keil MDK, J-Link, Git.</p></div>
+        <div class="fact"><h3>Spoken languages</h3><p>Croatian (native), English (C1), German (A1).</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Updated December 2026.</footer>
+</div>
+
+<script>
+  const NETS = {
+    "pcb": "PCB design",
+    "firmware": "Firmware",
+    "c": "C / C++",
+    "cortex-m": "Arm Cortex-M",
+    "esp32": "ESP32",
+    "nrf": "Nordic nRF",
+    "rtos": "FreeRTOS",
+    "linux": "Embedded Linux",
+    "edge-ai": "Edge AI",
+    "python": "Python",
+    "client": "Client work",
+    "leadership": "Leadership"
+  };
+  const entries = [...document.querySelectorAll(".entry[data-skills]")];
+  const netBox = document.getElementById("nets");
+  let active = null;
+
+  // Gumbi za mreže, s brojem stavki
+  for (const [key, label] of Object.entries(NETS)) {
+    const count = entries.filter(e => e.dataset.skills.split(" ").includes(key)).length;
+    if (!count) continue;
+    const b = document.createElement("button");
+    b.className = "net"; b.type = "button"; b.dataset.net = key;
+    b.setAttribute("aria-pressed", "false");
+    b.innerHTML = `${label} <small>${count}</small>`;
+    b.addEventListener("click", () => setNet(active === key ? null : key));
+    netBox.append(b);
+  }
+
+  // Oznake na svakoj stavci
+  for (const e of entries) {
+    const box = e.querySelector(".tags");
+    if (!box) continue;
+    for (const key of e.dataset.skills.split(" ")) {
+      if (!NETS[key]) continue;
+      const t = document.createElement("button");
+      t.className = "tag"; t.type = "button"; t.dataset.net = key; t.textContent = NETS[key];
+      t.addEventListener("click", () => setNet(active === key ? null : key));
+      box.append(t);
+    }
+  }
+
+  function setNet(key) {
+    active = key;
+    document.body.classList.toggle("netting", !!key);
+    for (const e of entries) e.classList.toggle("hit", !!key && e.dataset.skills.split(" ").includes(key));
+    for (const b of document.querySelectorAll(".net")) b.setAttribute("aria-pressed", String(b.dataset.net === key));
+    for (const t of document.querySelectorAll(".tag")) t.classList.toggle("hit", t.dataset.net === key);
+  }
+  document.getElementById("clear").addEventListener("click", () => setNet(null));
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape") setNet(null); });
+
+  // Prikaži više / manje
+  for (const btn of document.querySelectorAll(".toggle")) {
+    btn.addEventListener("click", () => {
+      const entry = btn.closest(".entry");
+      const open = entry.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? "Show less" : "Show more";
+    });
+  }
+</script>
 </body>
 </html>
